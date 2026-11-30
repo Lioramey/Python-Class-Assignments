@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Differential Equation Visualizer | Day 06</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">PYTHON CLASS · DAY 06</p>
+      <h1>Differential Equation <em>Visualizer</em></h1>
+      <p>See how different starting values change a solution while the slope field stays the same.</p>
+    </header>
+    <section class="panel">
+      <h2>Explore an equation</h2>
+      <form method="post">
+        <label for="equation">Differential equation: dy/dx =</label>
+        <input id="equation" name="equation" value="{{ equation }}" maxlength="100" placeholder="x - y" required>
+        <label for="initial_values">Initial conditions: y(0) =</label>
+        <input id="initial_values" name="initial_values" value="{{ initial_values }}" placeholder="-2, 0, 2">
+        <p class="help">New feature: enter up to five comma-separated numbers between −5 and 5. Leave blank for just the slope field. Try <code>x - y</code>, <code>sin(x)</code>, or <code>x*y</code>. Use <code>**</code> for powers.</p>
+        <button type="submit">Generate slope field</button>
+      </form>
+    </section>
+    {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    {% if graph %}
+    <section class="panel result">
+      <h2>Your slope field and solutions</h2>
+      <img src="data:image/png;base64,{{ graph }}" alt="Slope field with colored numerical solution curves">
+      <p class="help">Each colored curve represents a different initial condition, calculated using your RK4 solver.</p>
+    </section>
+    {% endif %}
+    <footer>Flask · NumPy · SymPy · Matplotlib · Runge–Kutta (RK4)</footer>
+  </main>
+</body>
+</html>
